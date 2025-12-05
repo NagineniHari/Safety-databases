@@ -6,3 +6,7 @@ metadata:
   labels:
     environment: development
     project: safety
+
+
+
+## kubectl apply -f namespace.yaml
