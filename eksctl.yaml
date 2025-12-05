@@ -14,5 +14,4 @@ managedNodeGroups:
 
 
 
-
 ##eksctl create cluster -f eksctl.yaml
