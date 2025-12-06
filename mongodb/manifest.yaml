@@ -56,7 +56,6 @@ spec:
         - name: mongodb
           mountPath: /data/db
   ### This is nothing but PVC, you can directly create here
-
   volumeClaimTemplates:
   - metadata:
       name: mongodb

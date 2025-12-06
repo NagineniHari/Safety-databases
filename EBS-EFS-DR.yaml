@@ -1,0 +1,29 @@
+##cluster config update checking
+aws eks update-kubeconfig --name safety-dev --region us-east-1
+
+---
+## if want to see cluster information
+kubectl get cluster-
+
+
+---
+## EBS Drivers link
+
+kubectl apply -k "github.com/kubernetes-sigs/aws-ebs-csi-driver/deploy/kubernetes/overlays/stable/?ref=release-1.53"
+
+---
+## EFS Drivers link
+
+kubectl kustomize \
+    "github.com/kubernetes-sigs/aws-efs-csi-driver/deploy/kubernetes/overlays/stable/?ref=release-2.1" > public-ecr-driver.yaml
+	
+kubectl resources \
+    "github.com/kubernetes-sigs/aws-efs-csi-driver/deploy/kubernetes/overlays/stable/?ref=release-2.1" > public-ecr-driver.yaml
+   
+---
+## static and dynamic Provisioning example
+https://github.com/kubernetes-sigs/aws-ebs-csi-driver/blob/master/examples/kubernetes/static-provisioning/manifests/claim.yaml
+
+---
+##continue run command
+while true; do curl catalogue:8080/health; done
