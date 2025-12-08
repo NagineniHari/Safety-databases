@@ -46,23 +46,25 @@ spec:
           containerPort: 8080
         resources:
           requests:
-            cpu: "100m"
-            memory: 500Mi
+            cpu: "200m"
+            memory: 256Mi
           limits:
-            cpu: "100m"
-            memory: 500Mi
+            cpu: "400m"
+            memory: 512Mi
         readinessProbe:
           httpGet:
             path: /health 
             port: 8080  
           failureThreshold: 1
           periodSeconds: 20
+          initialDelaySeconds: 60
         livenessProbe:
           httpGet:
             path: /health 
             port: 8080  
           failureThreshold: 1
           periodSeconds: 20
+          initialDelaySeconds: 60
 ---
 ### Service creation
 apiVersion: v1 
