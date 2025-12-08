@@ -137,6 +137,7 @@ metadata:
   name: frontend
   namespace: safety
 spec:
+  type: LoadBalancer
   selector:
     project: safety
     component: frontend
@@ -162,7 +163,6 @@ spec:
     name: frontend
   minReplicas: 1
   maxReplicas: 10
-  type: LoadBalancer
   metrics:
   - type: Resource
     resource:
