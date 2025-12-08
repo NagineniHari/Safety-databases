@@ -99,14 +99,6 @@ spec:
       - name: frontend
         image: hanvihanshith/frontend:v1
         imagePullPolicy: Always
-        volumeMounts:
-        - name: nginx-config
-          mountPath: /etc/nginx/nginx.conf
-          subPath: nginx.conf
-        volumes:
-         - name: nginx-config
-           configMap:
-            name: frontend
         ports: 
         - name: liveness-port
           containerPort: 8080
@@ -129,6 +121,14 @@ spec:
             port: 8080  
           failureThreshold: 1
           periodSeconds: 20
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: frontend
 ---
 ### Service creation
 apiVersion: v1 
