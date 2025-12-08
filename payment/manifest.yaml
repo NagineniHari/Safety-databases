@@ -52,11 +52,11 @@ spec:
           containerPort: 8080
         resources:
           requests:
-            cpu: "400m"
-            memory: 500Mi
+            cpu: "200m"
+            memory: 256Mi
           limits:
             cpu: "400m"
-            memory: 500Mi
+            memory: 512Mi
         readinessProbe:
           httpGet:
             path: /health 
