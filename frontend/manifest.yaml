@@ -78,7 +78,7 @@ metadata:
   labels:
     project: safety
     component: frontend
-    tier: backend
+    tier: frontend
 spec:
   replicas: 1
   selector:
@@ -86,14 +86,14 @@ spec:
     matchLabels:
       project: safety
       component: frontend
-      tier: backend
+      tier: frontend
     # pod definitdion
   template: 
     metadata:
       labels:
         project: safety
         component: frontend
-        tier: backend
+        tier: frontend
     spec:
       containers:
       - name: frontend
@@ -140,7 +140,7 @@ spec:
   selector:
     project: safety
     component: frontend
-    tier: backend
+    tier: frontend
   ports:
     - protocol: TCP
       port: 80 ## services port
@@ -154,7 +154,7 @@ metadata:
   labels:
     project: safety
     component: frontend
-    tier: backend
+    tier: frontend
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
