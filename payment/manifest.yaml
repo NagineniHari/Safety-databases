@@ -63,12 +63,14 @@ spec:
             port: 8080  
           failureThreshold: 1
           periodSeconds: 20
+          initialDelaySeconds: 60
         livenessProbe:
           httpGet:
             path: /health 
             port: 8080  
           failureThreshold: 1
           periodSeconds: 20
+          initialDelaySeconds: 60
 ---
 ### Service creation
 apiVersion: v1 
