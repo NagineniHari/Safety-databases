@@ -1,12 +1,12 @@
-## ConfigMap
 apiVersion: v1
 kind: ConfigMap
 metadata: 
   name: cart
   namespace: safety
 data: 
-  MONGO: "true"
-  MONGO_URL: "mongodb://mongodb:27017/cart"
+ REDIS_HOST: "redis"
+ CATALOGUE_HOST: "catalogue"
+ CATALOGUE_PORT: "8080"
 ---
 ## Deplyments
 apiVersion: apps/v1 
@@ -103,4 +103,4 @@ spec:
       name: cpu
       target:
         type: Utilization
-        averageUtilization: 6
+        averageUtilization: 20
